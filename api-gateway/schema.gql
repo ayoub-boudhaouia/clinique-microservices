@@ -1,0 +1,65 @@
+type Patient {
+  id: String!
+  nom: String!
+  prenom: String!
+  email: String!
+  telephone: String!
+  dateNaissance: String!
+}
+
+type Appointment {
+  id: String!
+  patientId: String!
+  medecin: String!
+  date: String!
+  heure: String!
+  motif: String!
+  statut: String!
+}
+
+type Notification {
+  id: String!
+  patientId: String!
+  message: String!
+  type: String!
+  createdAt: String!
+}
+
+type Query {
+  patient(id: String!): Patient
+  patients: [Patient]
+  appointment(id: String!): Appointment
+  appointments: [Appointment]
+  notifications(patientId: String!): [Notification]
+}
+
+type Mutation {
+  createPatient(
+    nom: String!
+    prenom: String!
+    email: String!
+    telephone: String!
+    dateNaissance: String!
+  ): Patient
+
+  updatePatient(
+    id: String!
+    nom: String!
+    prenom: String!
+    email: String!
+    telephone: String!
+  ): Patient
+
+  deletePatient(id: String!): Boolean
+
+  createAppointment(
+    patientId: String!
+    medecin: String!
+    date: String!
+    heure: String!
+    motif: String!
+  ): Appointment
+
+  updateAppointment(id: String!, statut: String!): Appointment
+  deleteAppointment(id: String!): Boolean
+}

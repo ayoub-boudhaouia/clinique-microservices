@@ -1,0 +1,46 @@
+syntax = "proto3";
+package patient;
+
+message Patient {
+  string id = 1;
+  string nom = 2;
+  string prenom = 3;
+  string email = 4;
+  string telephone = 5;
+  string dateNaissance = 6;
+}
+
+message GetPatientRequest { string id = 1; }
+message GetPatientResponse { Patient patient = 1; }
+
+message GetAllPatientsRequest {}
+message GetAllPatientsResponse { repeated Patient patients = 1; }
+
+message CreatePatientRequest {
+  string nom = 1;
+  string prenom = 2;
+  string email = 3;
+  string telephone = 4;
+  string dateNaissance = 5;
+}
+message CreatePatientResponse { Patient patient = 1; }
+
+message UpdatePatientRequest {
+  string id = 1;
+  string nom = 2;
+  string prenom = 3;
+  string email = 4;
+  string telephone = 5;
+}
+message UpdatePatientResponse { Patient patient = 1; }
+
+message DeletePatientRequest { string id = 1; }
+message DeletePatientResponse { bool success = 1; }
+
+service PatientService {
+  rpc GetPatient(GetPatientRequest) returns (GetPatientResponse);
+  rpc GetAllPatients(GetAllPatientsRequest) returns (GetAllPatientsResponse);
+  rpc CreatePatient(CreatePatientRequest) returns (CreatePatientResponse);
+  rpc UpdatePatient(UpdatePatientRequest) returns (UpdatePatientResponse);
+  rpc DeletePatient(DeletePatientRequest) returns (DeletePatientResponse);
+}

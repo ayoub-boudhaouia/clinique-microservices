@@ -1,0 +1,44 @@
+syntax = "proto3";
+package appointment;
+
+message Appointment {
+  string id = 1;
+  string patientId = 2;
+  string medecin = 3;
+  string date = 4;
+  string heure = 5;
+  string motif = 6;
+  string statut = 7;
+}
+
+message GetAppointmentRequest { string id = 1; }
+message GetAppointmentResponse { Appointment appointment = 1; }
+
+message GetAllAppointmentsRequest {}
+message GetAllAppointmentsResponse { repeated Appointment appointments = 1; }
+
+message CreateAppointmentRequest {
+  string patientId = 1;
+  string medecin = 2;
+  string date = 3;
+  string heure = 4;
+  string motif = 5;
+}
+message CreateAppointmentResponse { Appointment appointment = 1; }
+
+message UpdateAppointmentRequest {
+  string id = 1;
+  string statut = 2;
+}
+message UpdateAppointmentResponse { Appointment appointment = 1; }
+
+message DeleteAppointmentRequest { string id = 1; }
+message DeleteAppointmentResponse { bool success = 1; }
+
+service AppointmentService {
+  rpc GetAppointment(GetAppointmentRequest) returns (GetAppointmentResponse);
+  rpc GetAllAppointments(GetAllAppointmentsRequest) returns (GetAllAppointmentsResponse);
+  rpc CreateAppointment(CreateAppointmentRequest) returns (CreateAppointmentResponse);
+  rpc UpdateAppointment(UpdateAppointmentRequest) returns (UpdateAppointmentResponse);
+  rpc DeleteAppointment(DeleteAppointmentRequest) returns (DeleteAppointmentResponse);
+}
